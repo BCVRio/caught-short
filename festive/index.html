@@ -130,7 +130,7 @@
     .filters::-webkit-scrollbar{display:none}
     .filters button{flex:0 0 auto;height:40px;background:#e4efe7;color:var(--ink);border-radius:999px;padding:0 16px;font-size:15px;font-weight:800;white-space:nowrap}
     .filters button.on{background:var(--pop);color:#fff}
-    #list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px calc(var(--sab) + 16px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border-top:1px solid #dfeae2}
+    #list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border-top:1px solid #dfeae2}
     .row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px;padding:14px 12px 14px 10px;border-radius:18px;margin:0 0 8px;
       background:#f2f8f3;pointer-events:auto;cursor:pointer;border:2px solid transparent}
     .row:active{background:#d9eadf}
@@ -257,6 +257,28 @@
     /* ===== help sheet ===== */
     .helpSheet{position:fixed;left:0;right:0;bottom:0;z-index:62;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.55);padding-bottom:calc(var(--sab) + 16px)}
     .helpSheet.on{transform:translateY(0)}
+    .addBody{padding:6px 18px 10px;display:flex;flex-direction:column;gap:12px;font-weight:700;font-size:14px}
+    .addBody label{display:flex;flex-direction:column;gap:5px;color:#355}
+    .addBody .opt{font-weight:600;opacity:.6}
+    .addBody input[type=text],.addBody input:not([type]),.addBody select{font:inherit;font-weight:700;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid #dfeae2;background:#fff;color:var(--ink)}
+    .addBody input:focus,.addBody select:focus{outline:none;border-color:#0b7a4b}
+    .aRow{display:flex;flex-wrap:wrap;gap:8px 14px}
+    .chk{flex-direction:row!important;align-items:center;gap:6px!important;color:var(--ink)!important}
+    .chk input{width:20px;height:20px;accent-color:#0b7a4b}
+    .aRate,.rateRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .aRate span{color:#355}
+    .stars{display:flex;gap:2px}
+    .stars button{background:none;border:0;font-size:26px;line-height:1;padding:2px;filter:grayscale(1) opacity(.45);transition:transform .1s,filter .1s}
+    .stars button.on{filter:none;transform:scale(1.08)}
+    .aRate em,.rateRow em{font-style:normal;font-size:13px;color:#0b7a4b;font-weight:800}
+    .aGps{margin:0;font-size:13px;color:#355;font-weight:700}
+    .aGps.bad{color:#9c1c26}
+    .aSmall{margin:0;font-size:12px;color:#5a7465;font-weight:600;line-height:1.4}
+    .rateRow{justify-content:center;margin:6px 0 2px;color:#fff;font-weight:800}
+    .rateRow .stars button{filter:grayscale(1) opacity(.55)}
+    .rateRow .stars button.on{filter:none}
+    .rateRow em{color:#ffe08a}
+    .badge.mine{background:#e3efe6;color:#0f4a31}
     .helpSheet header{padding:8px 18px 6px;display:flex;justify-content:space-between;align-items:center}
     .helpSheet header h2{margin:0;font-size:22px;font-family:var(--display)}
     .helpSheet header p{margin:2px 0 0;font-size:12px;opacity:.6;font-weight:700}
@@ -347,7 +369,7 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
   </div>
   <div class="status" id="splashStatus"></div>
   <div class="small" id="arStatus"></div>
-  <div class="small" id="buildTag" style="opacity:.4">Caught Short Festive Edition v23</div>
+  <div class="small" id="buildTag" style="opacity:.4">Caught Short Festive Edition v24</div>
   <p class="small">Uses your camera, location and compass. Loo data from OpenStreetMap. Hours and access change, so double check before it's an emergency.</p>
 </section>
 
@@ -397,12 +419,27 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
     <p class="helpSoon">Coming soon: spend Relief Points on discounts at participating venues.</p>
   </div>
 </div>
+<div id="addSheet" class="helpSheet">
+  <div class="handle"></div>
+  <header><div><h2>➕ Add a loo</h2><p>Stand by the entrance so the pin lands in the right place</p></div><button id="closeAdd">✕</button></header>
+  <form class="addBody" id="addForm" autocomplete="off">
+    <label>Name<input id="aName" maxlength="60" placeholder="e.g. The Crown, Boots, Victoria Park loos" required></label>
+    <label>What is it?<select id="aKind"><option value="toilets">Public toilet</option><option value="pub">Pub or bar</option><option value="cafe">Café or restaurant</option><option value="shop">Shop or department store</option><option value="station">Station</option><option value="civic">Library, museum or civic building</option><option value="other">Something else</option></select></label>
+    <label>Who can use it?<select id="aAccess"><option value="yes">Anyone</option><option value="customers">Customers only (ask nicely)</option><option value="key">Needs a key or code</option></select></label>
+    <div class="aRow"><label class="chk"><input type="checkbox" id="aFee"> 💷 Fee to use</label><label class="chk"><input type="checkbox" id="aWheel"> ♿ Step free</label><label class="chk"><input type="checkbox" id="aBaby"> 👶 Changing table</label></div>
+    <label>Opening hours <span class="opt">(optional)</span><input id="aHours" maxlength="60" placeholder="e.g. 8am–11pm, or Mon–Sat 9–6"></label>
+    <div class="aRate"><span>Cleanliness</span><div class="stars" id="aStars" role="radiogroup" aria-label="Cleanliness out of 5"><button type="button" data-v="1">🧻</button><button type="button" data-v="2">🧻</button><button type="button" data-v="3">🧻</button><button type="button" data-v="4">🧻</button><button type="button" data-v="5">🧻</button></div><em id="aRateTxt">tap to rate</em></div>
+    <p class="aGps" id="aGps">📍 Using your phone's position…</p>
+    <button class="btn big" type="submit" id="aSubmit">Add this loo</button>
+    <p class="aSmall">Saved on this phone straight away and sent to OpenStreetMap as a note, so volunteer mappers can add it for everyone. No personal details are sent.</p>
+  </form>
+</div>
 <div id="sheet">
   <div class="handle"></div>
-  <header><div><h2>🚻 Nearby loos</h2><p id="sheetSub">Closest first</p></div><div style="display:flex;gap:8px"><button id="refreshBtn" title="Search again here">↻</button><button id="closeSheet">✕</button></div></header>
+  <header><div><h2>🚻 Nearby loos</h2><p id="sheetSub">Closest first</p></div><div style="display:flex;gap:8px"><button id="addBtn" title="Add a loo that's missing">＋</button><button id="refreshBtn" title="Search again here">↻</button><button id="closeSheet">✕</button></div></header>
   <div class="filters"><button data-f="all" class="on">All</button><button data-f="toilets">Public</button><button data-f="pub">Pubs & cafés</button><button data-f="shop">Shops</button><button data-f="civic">Libraries & civic</button><button data-f="free">No fee</button></div>
   <div id="list"></div>
-  <div id="listFoot">Loo data is live from OpenStreetMap. Somewhere closed? Tap <b>Not there?</b> on it, or <a id="osmNote" href="https://www.openstreetmap.org/note/new" target="_blank" rel="noopener">tell OpenStreetMap</a> so it's fixed for everyone.</div>
+  <div id="listFoot"><b><a id="addLink" href="#">＋ Add a loo that's missing</a></b> · Loo data is live from OpenStreetMap. Somewhere closed? Tap <b>Not there?</b> on it, or <a id="osmNote" href="https://www.openstreetmap.org/note/new" target="_blank" rel="noopener">tell OpenStreetMap</a> so it's fixed for everyone.</div>
 </div>
 
 <!-- ===================== ROUTE MAP ===================== -->
@@ -423,6 +460,7 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
   <div class="logo" id="reliefLogoText">SWEET<br/>RELIEF</div>
   <div class="stat">+<span id="earned">0</span><small>Relief Points</small></div>
   <p class="tag" id="reliefQuip">Crisis averted. London thanks you.</p>
+  <div class="rateRow" id="rateRow"><span>How clean was it?</span><div class="stars" id="rStars"><button type="button" data-v="1">🧻</button><button type="button" data-v="2">🧻</button><button type="button" data-v="3">🧻</button><button type="button" data-v="4">🧻</button><button type="button" data-v="5">🧻</button></div><em id="rRateTxt">tap to rate</em></div>
   <div class="status">Total: <span id="total">0</span> pts · Streak: <span id="streak">0</span></div>
   <div class="btns">
     <button class="btn big" id="againBtn">Find another 🚽</button>
@@ -564,6 +602,35 @@ function boot(){
   const HIDE_KEY='cs_hidden_v1'; let hidden=new Set(); try{ hidden=new Set(JSON.parse(localStorage.getItem(HIDE_KEY)||'[]')); }catch(e){}
   function hideLoo(t){ hidden.add(t.id); try{ localStorage.setItem(HIDE_KEY,JSON.stringify([...hidden].slice(-200))); }catch(e){} }
   function freshLabel(t){ const y=staleYears(t); if(y==null) return ''; if(y>STALE_Y) return '⚠️ unchecked since '+new Date(t.checked).getFullYear(); return '✅ checked '+new Date(t.checked).getFullYear(); }
+  // ---------- loos added by this phone, and cleanliness ratings ----------
+  const USER_KEY='cs_user_loos_v1', RATE_KEY='cs_ratings_v1';
+  let userLoos=[]; try{ userLoos=JSON.parse(localStorage.getItem(USER_KEY)||'[]'); }catch(e){}
+  let ratings={}; try{ ratings=JSON.parse(localStorage.getItem(RATE_KEY)||'{}'); }catch(e){}
+  const saveUser=()=>{ try{ localStorage.setItem(USER_KEY,JSON.stringify(userLoos.slice(-100))); }catch(e){} };
+  const saveRatings=()=>{ try{ localStorage.setItem(RATE_KEY,JSON.stringify(ratings)); }catch(e){} };
+  const ratingOf=t=>ratings[t.id]||t.rating||0;
+  const KIND_UI={toilets:["🚻","Public loo"],pub:["🍺","Pub"],cafe:["☕","Café"],shop:["🛍️","Shop"],station:["🚉","Station"],civic:["🏛️","Library / civic"],other:["🚽","Loo"]};
+  function addUserLoo(f){
+    const [icon,label]=KIND_UI[f.kind]||KIND_UI.other;
+    const t={id:'u'+Date.now().toString(36),name:f.name,kind:f.kind==='cafe'?'pub':f.kind==='other'?'toilets':f.kind,icon,label,lat:f.lat,lon:f.lon,acc:f.acc,
+      customers:f.access==='customers',keyed:f.access==='key',fee:f.fee,wheelchair:f.wheel,baby:f.baby,hours:f.hours||'',rating:f.rating||0,mine:true,checked:Date.now(),at:Date.now()};
+    userLoos.push(t); saveUser(); if(t.rating){ ratings[t.id]=t.rating; saveRatings(); }
+    return t;
+  }
+  function withUserLoos(list){
+    if(!S.pos) return list;
+    const out=list.slice();
+    for(const u of userLoos){ if(hidden.has(u.id)) continue; if(distanceM(u,S.pos)>SEARCH_RADIUS) continue;
+      if(out.some(y=>y.id===u.id || (distanceM(u,y)<25 && String(y.name||'').toLowerCase().split(' ')[0]===String(u.name).toLowerCase().split(' ')[0]))) continue;
+      out.push(u); }
+    return out;
+  }
+  async function sendOsmNote(t){ // anonymous OSM note, so mappers can add the loo properly for everyone
+    const access=t.keyed?'needs a key/code':t.customers?'customers only':'open to anyone';
+    const text=`Toilet missing from the map, reported through the Caught Short app (loo.bcvr.io).\nName: ${t.name}\nType: ${t.label}\nAccess: ${access}${t.fee?'\nFee: yes':''}${t.wheelchair?'\nStep-free: yes':''}${t.baby?'\nBaby changing: yes':''}${t.hours?'\nHours: '+t.hours:''}\nPhone GPS accuracy about ${Math.round(t.acc||0)} m. Please add toilets=yes / amenity=toilets with these details. #CaughtShort`;
+    try{ const u='https://api.openstreetmap.org/api/0.6/notes.json?lat='+t.lat.toFixed(6)+'&lon='+t.lon.toFixed(6)+'&text='+encodeURIComponent(text);
+      const r=await fetch(u,{method:'POST'}); return r.ok; }catch(e){ return false; }
+  }
   async function fetchToilets(lat,lon){
     const r=SEARCH_RADIUS;
     // 1) dedicated public toilets  2) any venue that says it has toilets (pubs, cafés, shops, libraries, stations…)
@@ -649,7 +716,7 @@ function boot(){
   function readCache(){ try{ const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null'); if(!c||!S.pos) return null; if(Date.now()-c.at>24*3600e3) return null; if(distanceM(S.pos,c.pos)>600) return null; return c.list; }catch(e){ return null; } }
   function writeCache(list){ try{ localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),pos:S.pos,list:list.slice(0,80)})); }catch(e){} }
   function applyList(list,{final=false,label=''}={}){
-    S.toilets=list; sortToilets();
+    S.toilets=withUserLoos(list); sortToilets();
     if(!S.toilets.length){ if(final){ $('tName').textContent="No loos within 1.5 km 😱"; $('tMeta').textContent="Try again somewhere less desolate."; } return; }
     const same=S.target && S.toilets.find(t=>t.id===S.target.id); if(!same) setTarget(S.toilets[0]); else if(same!==S.target) S.target=same;
     renderList();
@@ -670,6 +737,7 @@ function boot(){
     if(seq!==loadSeq) return;
     const live=(osm||nm);
     if(!live && !cached){
+      if(withUserLoos([]).length){ applyList([],{final:true,label:'Showing loos you added; the map servers are busy'}); looRetry=setTimeout(loadToilets,20000); return; }
       const nearLondon = distanceM(S.pos,{lat:51.5074,lon:-0.1278}) < 30000;
       if(nearLondon){ applyList(FALLBACK.map((f,i)=>({id:"fb"+i,kind:"toilets",icon:"🚻",label:"Public loo",...f})),{final:true}); track('data-unreachable','Live loo data unreachable'); toast("Live loo data unreachable right now, showing the emergency list. Retrying…",6000); }
       else { $('tName').textContent="Can't reach the loo map yet"; $('tMeta').textContent="Retrying in 20 s…"; toast("The map servers aren't answering. Retrying…",6000); }
@@ -695,6 +763,7 @@ function boot(){
     const bits=[t.icon+" "+t.label+(t.scheme?" · Community Toilet Scheme":"")];
     if(t.customers) bits.push("🙏 ask nicely / buy a drink");
     if(t.wheelchair) bits.push("♿ step free"); if(t.fee) bits.push("💷 fee"); if(t.baby) bits.push("👶 changing"); if(t.hours) bits.push("🕒 "+t.hours);
+    if(ratingOf(t)) bits.push('🧻 '+ratingOf(t)+'/5 clean'); if(t.mine) bits.push('✍️ added by you');
     const fl=freshLabel(t); if(fl) bits.push(fl);
     $('tMeta').textContent=bits.join(" · ");
     const gone=document.createElement('button'); gone.id='goneBtn'; gone.textContent='🚫 Not there?'; gone.onclick=(ev)=>{ ev.stopPropagation(); skipTarget(t); }; $('tMeta').appendChild(gone);
@@ -716,7 +785,7 @@ function boot(){
     if(!rows.length) el.innerHTML='<div class="row empty">Nothing of that sort nearby 😬</div>';
     rows.forEach(t=>{
       const row=document.createElement('div'); row.className="row"+(S.target&&t.id===S.target.id?" active":"");
-      row.innerHTML=`<div class="ic">${t.icon||'🚽'}</div><div class="t"><b>${esc(t.name)}</b><span><i class="badge kind">${esc(t.label||'Loo')}</i>${t.customers?'<i class="badge ask">ask</i>':''}${t.scheme?'<i class="badge">CTS</i>':''}${t.wheelchair?'<i class="badge">♿</i>':''}${t.fee?'<i class="badge fee">fee</i>':''}${t.unisex?'<i class="badge">unisex</i>':''}${isStale(t)?'<i class="badge stale">unchecked '+new Date(t.checked).getFullYear()+'</i>':''}${esc(t.hours||'')}</span></div><div class="d"><b>${fmtDist(t.dist)}</b><small>${t.dist<1000?'METRES':'KM'}</small></div>`;
+      row.innerHTML=`<div class="ic">${t.icon||'🚽'}</div><div class="t"><b>${esc(t.name)}</b><span><i class="badge kind">${esc(t.label||'Loo')}</i>${t.customers?'<i class="badge ask">ask</i>':''}${t.scheme?'<i class="badge">CTS</i>':''}${t.wheelchair?'<i class="badge">♿</i>':''}${t.fee?'<i class="badge fee">fee</i>':''}${t.unisex?'<i class="badge">unisex</i>':''}${t.mine?'<i class="badge mine">added by you</i>':''}${ratingOf(t)?'<i class="badge">🧻 '+ratingOf(t)+'/5</i>':''}${isStale(t)?'<i class="badge stale">unchecked '+new Date(t.checked).getFullYear()+'</i>':''}${esc(t.hours||'')}</span></div><div class="d"><b>${fmtDist(t.dist)}</b><small>${t.dist<1000?'METRES':'KM'}</small></div>`;
       row.onclick=()=>{ SFX.ui('blip'); setTarget(t); closeSheet(); };
       el.appendChild(row);
     });
@@ -884,10 +953,11 @@ function boot(){
       });
     } else { el.innerHTML='<div class="step"><span class="ic">🧭</span><span>Head '+(NAV.failed?'straight towards the loo (no walking route available here)':'towards the loo; turn-by-turn will appear when the route loads')+'</span></div>'; }
   }
-  $('closeMap').onclick=closeMap; $('mapScrim').onclick=closeMap;
+  $('closeMap').onclick=closeMap; $('mapScrim').onclick=()=>{ if($('addSheet').classList.contains('on')) closeAdd(); else if($('helpSheet').classList.contains('on')) closeHelp(); else closeMap(); };
   // ---------- help sheet (meter / points) ----------
   const openHelp=()=>{ SFX.ui('open'); $('helpSheet').classList.add('on'); $('mapScrim').classList.add('on'); $('mapScrim').dataset.help='1'; };
-  const closeHelp=()=>{ if(!$('helpSheet').classList.contains('on')) return; SFX.ui('close'); $('helpSheet').classList.remove('on'); if($('mapScrim').dataset.help){ delete $('mapScrim').dataset.help; $('mapScrim').classList.remove('on'); } };
+  const closeHelp=()=>{ if(typeof closeAdd==='function') closeAdd(); closeHelpOnly(); };
+  const closeHelpOnly=()=>{ if(!$('helpSheet').classList.contains('on')) return; SFX.ui('close'); $('helpSheet').classList.remove('on'); if($('mapScrim').dataset.help){ delete $('mapScrim').dataset.help; $('mapScrim').classList.remove('on'); } };
   $('meterBtn').onclick=openHelp; $('scoreBtn').onclick=openHelp; $('closeHelp').onclick=closeHelp;
   $('mapScrim').addEventListener('click',closeHelp);
   // ---------- mini map: heading-up live map in the bottom-left circle; tap opens the full route overview ----------
@@ -1274,6 +1344,7 @@ function boot(){
     S.score+=earned; S.streak+=1; save();
     $('earned').textContent=earned; $('total').textContent=S.score; $('streak').textContent=S.streak;
     $('reliefQuip').textContent=reliefQuips[Math.floor(Math.random()*reliefQuips.length)];
+    if(typeof reliefStars!=='undefined') reliefStars.set(ratingOf(S.target||{})||0);
     $('hud').classList.remove('on'); $('relief').classList.remove('hidden');
     if(navigator.vibrate) navigator.vibrate([60,40,60,40,120]);
     confetti(); SFX.relief();
@@ -1306,13 +1377,34 @@ function boot(){
   ['touchstart','pointerdown'].forEach(ev=>document.addEventListener(ev,()=>{ SFX.unlock(); if(!titleJinglePlayed && !$('splash').classList.contains('hidden')){ titleJinglePlayed=true; SFX.jingle(); } },{once:true,passive:true}));
   // warm up the GPS while the splash is showing so the loo list is ready almost as soon as they tap
   if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(p=>{ if(!S.pos){ S.pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy}; S.prefetched=true; } },()=>{},{enableHighAccuracy:false,maximumAge:300000,timeout:8000}); }
-  document.addEventListener('pointerdown',e=>{ const b=e.target.closest('button,.row'); if(!b) return; if(b.closest('#startBtn,#demoBtn,#nextBtn,#fartBtn,#listBtn,#miniWrap,#meterBtn,#scoreBtn,#closeHelp,#closeSheet,#closeMap,.filters,#muteBtn,.row,#againBtn')) return; SFX.ui('tap',{rate:0.95+Math.random()*0.1}); },{passive:true});
+  document.addEventListener('pointerdown',e=>{ const b=e.target.closest('button,.row'); if(!b) return; if(b.closest('#startBtn,#demoBtn,#nextBtn,#fartBtn,#listBtn,#miniWrap,#meterBtn,#scoreBtn,#closeHelp,#closeSheet,#closeMap,#closeAdd,#addBtn,#addForm *,.stars button,.filters,#muteBtn,.row,#againBtn')) return; SFX.ui('tap',{rate:0.95+Math.random()*0.1}); },{passive:true});
   $('startBtn').onclick=()=>begin(false);
   $('demoBtn').onclick=()=>begin(true);
   const openSheet=()=>{ SFX.ui('open'); track('list-open','Loo list opened'); if(S.pos){ $('osmNote').href=`https://www.openstreetmap.org/note/new#map=19/${S.pos.lat.toFixed(5)}/${S.pos.lon.toFixed(5)}`; } $('sheet').classList.add('on'); $('sheetScrim').classList.add('on'); sortToilets(); renderList(); };
   const closeSheet=()=>{ if($('sheet').classList.contains('on')) SFX.ui('close'); $('sheet').classList.remove('on'); $('sheetScrim').classList.remove('on'); };
   $('refreshBtn').onclick=()=>{ loadToilets(); };
   $('listBtn').onclick=openSheet; $('closeSheet').onclick=closeSheet; $('sheetScrim').onclick=closeSheet;
+  // ---------- add-a-loo sheet + ratings ----------
+  const stars=(wrap,txt,onPick)=>{ let v=0; const btns=[...wrap.querySelectorAll('button')]; const paint=()=>{ btns.forEach(b=>b.classList.toggle('on',+b.dataset.v<=v)); txt.textContent=v?['','grim','meh','fine','clean','spotless'][v]+' ('+v+'/5)':'tap to rate'; };
+    btns.forEach(b=>b.onclick=()=>{ v=+b.dataset.v; SFX.ui('chip'); paint(); onPick&&onPick(v); }); paint(); return {get:()=>v,set:(n)=>{v=n;paint();}}; };
+  const addStars=stars($('aStars'),$('aRateTxt'));
+  const reliefStars=stars($('rStars'),$('rRateTxt'),v=>{ if(!S.target) return; ratings[S.target.id]=v; saveRatings(); track('rate-'+v,'Cleanliness rated '+v); renderList(); });
+  let gpsTick=null;
+  const openAdd=()=>{ SFX.ui('open'); closeSheet(); $('addSheet').classList.add('on'); $('mapScrim').classList.add('on'); $('mapScrim').dataset.add='1'; track('add-open','Add a loo opened');
+    const upd=()=>{ const g=$('aGps'); if(!S.pos){ g.textContent='📍 Waiting for your phone\'s position…'; g.classList.add('bad'); return; } const a=Math.round(S.pos.acc||0); g.classList.toggle('bad',a>40); g.textContent=a>40?`📍 Position is only accurate to ~${a} m. Step outside or wait a moment for a better fix.`:`📍 Using your position (accurate to ~${a||10} m).`; };
+    upd(); clearInterval(gpsTick); gpsTick=setInterval(upd,1500); setTimeout(()=>$('aName').focus(),350); };
+  const closeAdd=()=>{ if(!$('addSheet').classList.contains('on')) return; SFX.ui('close'); clearInterval(gpsTick); $('addSheet').classList.remove('on'); if($('mapScrim').dataset.add){ delete $('mapScrim').dataset.add; $('mapScrim').classList.remove('on'); } };
+  $('addBtn').onclick=openAdd; $('addLink').onclick=(e)=>{ e.preventDefault(); openAdd(); }; $('closeAdd').onclick=closeAdd;
+  $('addForm').onsubmit=async (e)=>{ e.preventDefault(); if(!S.pos){ toast('No GPS fix yet. Try again in a moment.',3000); return; }
+    const name=$('aName').value.trim(); if(!name) return;
+    const t=addUserLoo({name,kind:$('aKind').value,access:$('aAccess').value,fee:$('aFee').checked,wheel:$('aWheel').checked,baby:$('aBaby').checked,hours:$('aHours').value.trim(),rating:addStars.get(),lat:S.pos.lat,lon:S.pos.lon,acc:S.pos.acc||0});
+    SFX.ui('plink'); $('addForm').reset(); addStars.set(0); closeAdd();
+    S.toilets=withUserLoos(S.toilets); sortToilets(); renderList();
+    track('add-loo/'+t.lat.toFixed(5)+','+t.lon.toFixed(5), name+' · '+t.label+(t.customers?' · customers':' · anyone')+(t.rating?' · '+t.rating+'/5':''));
+    const ok=await sendOsmNote(t);
+    toast(ok?`Added ${name}. Thanks! Sent to OpenStreetMap so it can be mapped for everyone.`:`Added ${name} on this phone. Couldn't reach OpenStreetMap just now.`,5000);
+  };
+
   $('nextBtn').onclick=()=>{ SFX.ui('boing',{rate:0.9+Math.random()*0.2}); if(!S.toilets.length) return; sortToilets(); const i=S.toilets.findIndex(t=>t.id===S.target?.id); setTarget(S.toilets[(i+1)%S.toilets.length]); };
   $('arrivedBtn').onclick=()=>{ if(S.target&&S.target.dist<ARRIVE_RADIUS*4) arrive(true); else { SFX.fail(); { const dd=S.target?distanceM(S.pos,S.target):0; setQuip("Nice try. You're still "+fmtDist(dd)+(dd<1000?" m":" km")+" away. 🧐"); }; } };
   $('muteBtn').onclick=()=>{ const m=SFX.toggle(); $('muteBtn').textContent=m?"🔇":"🔊"; if(!m) SFX.ui('plink'); };
