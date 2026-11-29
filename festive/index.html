@@ -273,6 +273,8 @@
     .aRate em,.rateRow em{font-style:normal;font-size:13px;color:#0b7a4b;font-weight:800}
     .aGps{margin:0;font-size:13px;color:#355;font-weight:700}
     .aGps.bad{color:#9c1c26}
+    .aReport{font-size:13px;line-height:1.35}
+    .badge.upd{background:#e8e6ff;color:#3b2fa0}
     .aSmall{margin:0;font-size:12px;color:#5a7465;font-weight:600;line-height:1.4}
     .rateRow{justify-content:center;margin:6px 0 2px;color:#fff;font-weight:800}
     .rateRow .stars button{filter:grayscale(1) opacity(.55)}
@@ -369,7 +371,7 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
   </div>
   <div class="status" id="splashStatus"></div>
   <div class="small" id="arStatus"></div>
-  <div class="small" id="buildTag" style="opacity:.4">Caught Short Festive Edition v24</div>
+  <div class="small" id="buildTag" style="opacity:.4">Caught Short Festive Edition v25</div>
   <p class="small">Uses your camera, location and compass. Loo data from OpenStreetMap. Hours and access change, so double check before it's an emergency.</p>
 </section>
 
@@ -415,13 +417,13 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
     <div class="helpRow"><div class="helpIc">⭐</div><div><b>Relief Points</b><p>Arrive at a loo to bank points: 100 minus 6 per minute taken, plus a bonus for how full the meter still was, plus 15 if the app spotted you arriving by GPS. Minimum 10. Points and your streak are saved on this phone.</p></div></div>
     <div class="helpRow"><div class="helpIc">🔥</div><div><b>Streak</b><p>Each loo reached before the meter hits zero adds one. Running dry resets it.</p></div></div>
     <div class="helpRow"><div class="helpIc">🧭</div><div><b>Arrow & mini map</b><p>The floor arrow and dots follow the walking route from OpenStreetMap. The little map bottom-left turns with you; tap it for the full route and turn-by-turn.</p></div></div>
-    <div class="helpRow"><div class="helpIc">🚻</div><div><b>Loos</b><p>Public toilets plus pubs, cafés, shops and libraries that let people in. "ask" means it's customers-only in theory, so ask nicely. Hours and access change; the data is live from OpenStreetMap.</p></div></div>
+    <div class="helpRow"><div class="helpIc">🚻</div><div><b>Loos</b><p>Public toilets plus pubs, cafés, shops and libraries that let people in. "ask" means it's customers-only in theory, so ask nicely. Hours and access change; the data is live from OpenStreetMap. Tap <i>Update loo</i> to fix details, or <i>＋</i> in the list to add a missing one.</p></div></div>
     <p class="helpSoon">Coming soon: spend Relief Points on discounts at participating venues.</p>
   </div>
 </div>
 <div id="addSheet" class="helpSheet">
   <div class="handle"></div>
-  <header><div><h2>➕ Add a loo</h2><p>Stand by the entrance so the pin lands in the right place</p></div><button id="closeAdd">✕</button></header>
+  <header><div><h2 id="addTitle">➕ Add a loo</h2><p id="addSub">Stand by the entrance so the pin lands in the right place</p></div><button id="closeAdd">✕</button></header>
   <form class="addBody" id="addForm" autocomplete="off">
     <label>Name<input id="aName" maxlength="60" placeholder="e.g. The Crown, Boots, Victoria Park loos" required></label>
     <label>What is it?<select id="aKind"><option value="toilets">Public toilet</option><option value="pub">Pub or bar</option><option value="cafe">Café or restaurant</option><option value="shop">Shop or department store</option><option value="station">Station</option><option value="civic">Library, museum or civic building</option><option value="other">Something else</option></select></label>
@@ -430,6 +432,7 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
     <label>Opening hours <span class="opt">(optional)</span><input id="aHours" maxlength="60" placeholder="e.g. 8am–11pm, or Mon–Sat 9–6"></label>
     <div class="aRate"><span>Cleanliness</span><div class="stars" id="aStars" role="radiogroup" aria-label="Cleanliness out of 5"><button type="button" data-v="1">🧻</button><button type="button" data-v="2">🧻</button><button type="button" data-v="3">🧻</button><button type="button" data-v="4">🧻</button><button type="button" data-v="5">🧻</button></div><em id="aRateTxt">tap to rate</em></div>
     <p class="aGps" id="aGps">📍 Using your phone's position…</p>
+    <label class="chk aReport" id="aReportWrap" hidden><input type="checkbox" id="aReport"> 🕵️ I couldn't find this loo (report it to the mappers; it stays on the map)</label>
     <button class="btn big" type="submit" id="aSubmit">Add this loo</button>
     <p class="aSmall">Saved on this phone straight away and sent to OpenStreetMap as a note, so volunteer mappers can add it for everyone. No personal details are sent.</p>
   </form>
@@ -439,7 +442,7 @@ window.addEventListener('load',function(){setTimeout(function(){var q=window.__g
   <header><div><h2>🚻 Nearby loos</h2><p id="sheetSub">Closest first</p></div><div style="display:flex;gap:8px"><button id="addBtn" title="Add a loo that's missing">＋</button><button id="refreshBtn" title="Search again here">↻</button><button id="closeSheet">✕</button></div></header>
   <div class="filters"><button data-f="all" class="on">All</button><button data-f="toilets">Public</button><button data-f="pub">Pubs & cafés</button><button data-f="shop">Shops</button><button data-f="civic">Libraries & civic</button><button data-f="free">No fee</button></div>
   <div id="list"></div>
-  <div id="listFoot"><b><a id="addLink" href="#">＋ Add a loo that's missing</a></b> · Loo data is live from OpenStreetMap. Somewhere closed? Tap <b>Not there?</b> on it, or <a id="osmNote" href="https://www.openstreetmap.org/note/new" target="_blank" rel="noopener">tell OpenStreetMap</a> so it's fixed for everyone.</div>
+  <div id="listFoot"><b><a id="addLink" href="#">＋ Add a loo that's missing</a></b> · Loo data is live from OpenStreetMap. Details wrong? Tap <b>Update loo</b> on it, or <a id="osmNote" href="https://www.openstreetmap.org/note/new" target="_blank" rel="noopener">tell OpenStreetMap</a> so it's fixed for everyone.</div>
 </div>
 
 <!-- ===================== ROUTE MAP ===================== -->
@@ -609,6 +612,17 @@ function boot(){
   const saveUser=()=>{ try{ localStorage.setItem(USER_KEY,JSON.stringify(userLoos.slice(-100))); }catch(e){} };
   const saveRatings=()=>{ try{ localStorage.setItem(RATE_KEY,JSON.stringify(ratings)); }catch(e){} };
   const ratingOf=t=>ratings[t.id]||t.rating||0;
+  const OVR_KEY='cs_overrides_v1'; let overrides={}; try{ overrides=JSON.parse(localStorage.getItem(OVR_KEY)||'{}'); }catch(e){}
+  const saveOverrides=()=>{ try{ localStorage.setItem(OVR_KEY,JSON.stringify(overrides)); }catch(e){} };
+  function applyOverrides(list){ for(const t of list){ const o=overrides[t.id]; if(o){ Object.assign(t,o,{updatedByYou:true}); } } return list; }
+  function updateLoo(t,f){ // edits details only; a loo can never be removed from the map by a user
+    const [icon,label]=KIND_UI[f.kind]||KIND_UI.other;
+    const o={name:f.name,kind:f.kind==='cafe'?'pub':f.kind==='other'?'toilets':f.kind,icon,label,customers:f.access==='customers',keyed:f.access==='key',fee:f.fee,wheelchair:f.wheel,baby:f.baby,hours:f.hours||''};
+    if(t.mine){ const u=userLoos.find(x=>x.id===t.id); if(u){ Object.assign(u,o); if(f.rating) u.rating=f.rating; saveUser(); } }
+    else { overrides[t.id]=o; saveOverrides(); }
+    if(f.rating){ ratings[t.id]=f.rating; saveRatings(); }
+    Object.assign(t,o,{updatedByYou:true}); return t;
+  }
   const KIND_UI={toilets:["🚻","Public loo"],pub:["🍺","Pub"],cafe:["☕","Café"],shop:["🛍️","Shop"],station:["🚉","Station"],civic:["🏛️","Library / civic"],other:["🚽","Loo"]};
   function addUserLoo(f){
     const [icon,label]=KIND_UI[f.kind]||KIND_UI.other;
@@ -625,9 +639,10 @@ function boot(){
       out.push(u); }
     return out;
   }
-  async function sendOsmNote(t){ // anonymous OSM note, so mappers can add the loo properly for everyone
+  async function sendOsmNote(t,mode='add',extra=''){ // anonymous OSM note, so mappers can fix the map for everyone
     const access=t.keyed?'needs a key/code':t.customers?'customers only':'open to anyone';
-    const text=`Toilet missing from the map, reported through the Caught Short app (loo.bcvr.io).\nName: ${t.name}\nType: ${t.label}\nAccess: ${access}${t.fee?'\nFee: yes':''}${t.wheelchair?'\nStep-free: yes':''}${t.baby?'\nBaby changing: yes':''}${t.hours?'\nHours: '+t.hours:''}\nPhone GPS accuracy about ${Math.round(t.acc||0)} m. Please add toilets=yes / amenity=toilets with these details. #CaughtShort`;
+    const head=mode==='update'?`Toilet details need updating (OSM id ${String(t.id).replace(/^nm/,'')}), reported through the Caught Short app (loo.bcvr.io).${extra?' '+extra:''}`:`Toilet missing from the map, reported through the Caught Short app (loo.bcvr.io).`;
+    const text=`${head}\nName: ${t.name}\nType: ${t.label}\nAccess: ${access}${t.fee?'\nFee: yes':''}${t.wheelchair?'\nStep-free: yes':''}${t.baby?'\nBaby changing: yes':''}${t.hours?'\nHours: '+t.hours:''}\nPhone GPS accuracy about ${Math.round(t.acc||0)} m. Please add toilets=yes / amenity=toilets with these details. #CaughtShort`;
     try{ const u='https://api.openstreetmap.org/api/0.6/notes.json?lat='+t.lat.toFixed(6)+'&lon='+t.lon.toFixed(6)+'&text='+encodeURIComponent(text);
       const r=await fetch(u,{method:'POST'}); return r.ok; }catch(e){ return false; }
   }
@@ -716,7 +731,7 @@ function boot(){
   function readCache(){ try{ const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null'); if(!c||!S.pos) return null; if(Date.now()-c.at>24*3600e3) return null; if(distanceM(S.pos,c.pos)>600) return null; return c.list; }catch(e){ return null; } }
   function writeCache(list){ try{ localStorage.setItem(CACHE_KEY,JSON.stringify({at:Date.now(),pos:S.pos,list:list.slice(0,80)})); }catch(e){} }
   function applyList(list,{final=false,label=''}={}){
-    S.toilets=withUserLoos(list); sortToilets();
+    S.toilets=applyOverrides(withUserLoos(list)); sortToilets();
     if(!S.toilets.length){ if(final){ $('tName').textContent="No loos within 1.5 km 😱"; $('tMeta').textContent="Try again somewhere less desolate."; } return; }
     const same=S.target && S.toilets.find(t=>t.id===S.target.id); if(!same) setTarget(S.toilets[0]); else if(same!==S.target) S.target=same;
     renderList();
@@ -766,7 +781,7 @@ function boot(){
     if(ratingOf(t)) bits.push('🧻 '+ratingOf(t)+'/5 clean'); if(t.mine) bits.push('✍️ added by you');
     const fl=freshLabel(t); if(fl) bits.push(fl);
     $('tMeta').textContent=bits.join(" · ");
-    const gone=document.createElement('button'); gone.id='goneBtn'; gone.textContent='🚫 Not there?'; gone.onclick=(ev)=>{ ev.stopPropagation(); skipTarget(t); }; $('tMeta').appendChild(gone);
+    const gone=document.createElement('button'); gone.id='goneBtn'; gone.textContent='✏️ Update loo'; gone.onclick=(ev)=>{ ev.stopPropagation(); openAdd(t); }; $('tMeta').appendChild(gone);
     setQuip(quips[Math.floor(Math.random()*quips.length)]);
     renderList();
     if(navigator.vibrate) navigator.vibrate(30);
@@ -785,7 +800,7 @@ function boot(){
     if(!rows.length) el.innerHTML='<div class="row empty">Nothing of that sort nearby 😬</div>';
     rows.forEach(t=>{
       const row=document.createElement('div'); row.className="row"+(S.target&&t.id===S.target.id?" active":"");
-      row.innerHTML=`<div class="ic">${t.icon||'🚽'}</div><div class="t"><b>${esc(t.name)}</b><span><i class="badge kind">${esc(t.label||'Loo')}</i>${t.customers?'<i class="badge ask">ask</i>':''}${t.scheme?'<i class="badge">CTS</i>':''}${t.wheelchair?'<i class="badge">♿</i>':''}${t.fee?'<i class="badge fee">fee</i>':''}${t.unisex?'<i class="badge">unisex</i>':''}${t.mine?'<i class="badge mine">added by you</i>':''}${ratingOf(t)?'<i class="badge">🧻 '+ratingOf(t)+'/5</i>':''}${isStale(t)?'<i class="badge stale">unchecked '+new Date(t.checked).getFullYear()+'</i>':''}${esc(t.hours||'')}</span></div><div class="d"><b>${fmtDist(t.dist)}</b><small>${t.dist<1000?'METRES':'KM'}</small></div>`;
+      row.innerHTML=`<div class="ic">${t.icon||'🚽'}</div><div class="t"><b>${esc(t.name)}</b><span><i class="badge kind">${esc(t.label||'Loo')}</i>${t.customers?'<i class="badge ask">ask</i>':''}${t.scheme?'<i class="badge">CTS</i>':''}${t.wheelchair?'<i class="badge">♿</i>':''}${t.fee?'<i class="badge fee">fee</i>':''}${t.unisex?'<i class="badge">unisex</i>':''}${t.mine?'<i class="badge mine">added by you</i>':t.updatedByYou?'<i class="badge upd">updated by you</i>':''}${ratingOf(t)?'<i class="badge">🧻 '+ratingOf(t)+'/5</i>':''}${isStale(t)?'<i class="badge stale">unchecked '+new Date(t.checked).getFullYear()+'</i>':''}${esc(t.hours||'')}</span></div><div class="d"><b>${fmtDist(t.dist)}</b><small>${t.dist<1000?'METRES':'KM'}</small></div>`;
       row.onclick=()=>{ SFX.ui('blip'); setTarget(t); closeSheet(); };
       el.appendChild(row);
     });
@@ -1390,14 +1405,30 @@ function boot(){
   const addStars=stars($('aStars'),$('aRateTxt'));
   const reliefStars=stars($('rStars'),$('rRateTxt'),v=>{ if(!S.target) return; ratings[S.target.id]=v; saveRatings(); track('rate-'+v,'Cleanliness rated '+v); renderList(); });
   let gpsTick=null;
-  const openAdd=()=>{ SFX.ui('open'); closeSheet(); $('addSheet').classList.add('on'); $('mapScrim').classList.add('on'); $('mapScrim').dataset.add='1'; track('add-open','Add a loo opened');
+  let editing=null;
+  const openAdd=(t)=>{ SFX.ui('open'); closeSheet(); editing=(t&&t.id)?t:null;
+    $('addTitle').textContent=editing?'✏️ Update this loo':'➕ Add a loo'; $('addSub').textContent=editing?'Fix the name, access or facilities. Loos can\'t be removed, only improved.':'Stand by the entrance so the pin lands in the right place';
+    $('aSubmit').textContent=editing?'Save changes':'Add this loo'; $('aReportWrap').hidden=!editing; $('aReport').checked=false; $('aGps').hidden=!!editing;
+    if(editing){ $('aName').value=editing.name||''; const k=editing.kind==='pub'&&/caf|coffee|restaurant/i.test(editing.label||'')?'cafe':(KIND_UI[editing.kind]?editing.kind:'other'); $('aKind').value=k; $('aAccess').value=editing.keyed?'key':editing.customers?'customers':'yes'; $('aFee').checked=!!editing.fee; $('aWheel').checked=!!editing.wheelchair; $('aBaby').checked=!!editing.baby; $('aHours').value=editing.hours||''; addStars.set(ratingOf(editing)); }
+    else { $('addForm').reset(); addStars.set(0); }
+    $('addSheet').classList.add('on'); $('mapScrim').classList.add('on'); $('mapScrim').dataset.add='1'; track(editing?'update-open':'add-open',editing?'Update loo opened':'Add a loo opened');
     const upd=()=>{ const g=$('aGps'); if(!S.pos){ g.textContent='📍 Waiting for your phone\'s position…'; g.classList.add('bad'); return; } const a=Math.round(S.pos.acc||0); g.classList.toggle('bad',a>40); g.textContent=a>40?`📍 Position is only accurate to ~${a} m. Step outside or wait a moment for a better fix.`:`📍 Using your position (accurate to ~${a||10} m).`; };
-    upd(); clearInterval(gpsTick); gpsTick=setInterval(upd,1500); setTimeout(()=>$('aName').focus(),350); };
+    upd(); clearInterval(gpsTick); gpsTick=setInterval(upd,1500); if(!editing) setTimeout(()=>$('aName').focus(),350); };
   const closeAdd=()=>{ if(!$('addSheet').classList.contains('on')) return; SFX.ui('close'); clearInterval(gpsTick); $('addSheet').classList.remove('on'); if($('mapScrim').dataset.add){ delete $('mapScrim').dataset.add; $('mapScrim').classList.remove('on'); } };
   $('addBtn').onclick=openAdd; $('addLink').onclick=(e)=>{ e.preventDefault(); openAdd(); }; $('closeAdd').onclick=closeAdd;
-  $('addForm').onsubmit=async (e)=>{ e.preventDefault(); if(!S.pos){ toast('No GPS fix yet. Try again in a moment.',3000); return; }
+  $('addForm').onsubmit=async (e)=>{ e.preventDefault();
     const name=$('aName').value.trim(); if(!name) return;
-    const t=addUserLoo({name,kind:$('aKind').value,access:$('aAccess').value,fee:$('aFee').checked,wheel:$('aWheel').checked,baby:$('aBaby').checked,hours:$('aHours').value.trim(),rating:addStars.get(),lat:S.pos.lat,lon:S.pos.lon,acc:S.pos.acc||0});
+    const f={name,kind:$('aKind').value,access:$('aAccess').value,fee:$('aFee').checked,wheel:$('aWheel').checked,baby:$('aBaby').checked,hours:$('aHours').value.trim(),rating:addStars.get()};
+    if(editing){
+      const t=updateLoo(editing,f); const report=$('aReport').checked; SFX.ui('plink'); closeAdd();
+      sortToilets(); renderList(); if(S.target&&S.target.id===t.id) setTarget(t);
+      track('update-loo/'+String(t.id), name+' · '+t.label+(report?' · not found':''));
+      const ok=await sendOsmNote(t,'update',report?'The user could not find this toilet on the ground; please check it still exists.':'');
+      toast(ok?`Updated ${name}. Thanks! Sent to OpenStreetMap too.`:`Updated ${name} on this phone. Couldn't reach OpenStreetMap just now.`,4500);
+      return;
+    }
+    if(!S.pos){ toast('No GPS fix yet. Try again in a moment.',3000); return; }
+    const t=addUserLoo({...f,lat:S.pos.lat,lon:S.pos.lon,acc:S.pos.acc||0});
     SFX.ui('plink'); $('addForm').reset(); addStars.set(0); closeAdd();
     S.toilets=withUserLoos(S.toilets); sortToilets(); renderList();
     track('add-loo/'+t.lat.toFixed(5)+','+t.lon.toFixed(5), name+' · '+t.label+(t.customers?' · customers':' · anyone')+(t.rating?' · '+t.rating+'/5':''));
