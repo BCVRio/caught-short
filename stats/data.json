@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-29T11:56:11+00:00",
+ "generated": "2026-11-29T20:30:31+00:00",
  "launch": "2026-11-26",
  "range": {
   "start": "2026-11-26",
   "end": "2026-11-29"
  },
  "total": {
-  "views": 22,
-  "events": 18,
+  "views": 38,
+  "events": 30,
   "days": [
    {
     "day": "2026-11-26",
@@ -101,7 +101,7 @@
    },
    {
     "day": "2026-11-29",
-    "views": 0,
+    "views": 16,
     "hourly": [
      0,
      0,
@@ -117,11 +117,11 @@
      0,
      0,
      0,
+     6,
      0,
      0,
-     0,
-     0,
-     0,
+     8,
+     2,
      0,
      0,
      0,
@@ -135,8 +135,8 @@
   {
    "path": "/",
    "title": "Caught Short \u2013 Festive Edition",
-   "views": 4,
-   "visitors": 4,
+   "views": 8,
+   "visitors": 8,
    "days": [
     {
      "day": "2026-11-26",
@@ -152,7 +152,7 @@
     },
     {
      "day": "2026-11-29",
-     "views": 0
+     "views": 4
     },
     {
      "day": "2026-11-30",
@@ -165,8 +165,8 @@
   {
    "path": "ev/loos-found-20plus",
    "title": "Loos found",
-   "views": 5,
-   "visitors": 5,
+   "views": 7,
+   "visitors": 7,
    "days": [
     {
      "day": "2026-11-26",
@@ -182,7 +182,7 @@
     },
     {
      "day": "2026-11-29",
-     "views": 0
+     "views": 2
     },
     {
      "day": "2026-11-30",
@@ -193,8 +193,8 @@
   {
    "path": "ev/first-target",
    "title": "First loo targeted",
-   "views": 4,
-   "visitors": 4,
+   "views": 6,
+   "visitors": 6,
    "days": [
     {
      "day": "2026-11-26",
@@ -210,7 +210,35 @@
     },
     {
      "day": "2026-11-29",
+     "views": 2
+    },
+    {
+     "day": "2026-11-30",
      "views": 0
+    }
+   ]
+  },
+  {
+   "path": "ev/ar-camera",
+   "title": "AR mode: camera feed",
+   "views": 4,
+   "visitors": 4,
+   "days": [
+    {
+     "day": "2026-11-26",
+     "views": 1
+    },
+    {
+     "day": "2026-11-27",
+     "views": 1
+    },
+    {
+     "day": "2026-11-28",
+     "views": 0
+    },
+    {
+     "day": "2026-11-29",
+     "views": 2
     },
     {
      "day": "2026-11-30",
@@ -247,6 +275,62 @@
    ]
   },
   {
+   "path": "ev/list-open",
+   "title": "Loo list opened",
+   "views": 3,
+   "visitors": 3,
+   "days": [
+    {
+     "day": "2026-11-26",
+     "views": 1
+    },
+    {
+     "day": "2026-11-27",
+     "views": 0
+    },
+    {
+     "day": "2026-11-28",
+     "views": 0
+    },
+    {
+     "day": "2026-11-29",
+     "views": 2
+    },
+    {
+     "day": "2026-11-30",
+     "views": 0
+    }
+   ]
+  },
+  {
+   "path": "ev/start",
+   "title": "Start tapped",
+   "views": 3,
+   "visitors": 3,
+   "days": [
+    {
+     "day": "2026-11-26",
+     "views": 1
+    },
+    {
+     "day": "2026-11-27",
+     "views": 0
+    },
+    {
+     "day": "2026-11-28",
+     "views": 0
+    },
+    {
+     "day": "2026-11-29",
+     "views": 2
+    },
+    {
+     "day": "2026-11-30",
+     "views": 0
+    }
+   ]
+  },
+  {
    "path": "ev/arrived",
    "title": "Arrived at loo",
    "views": 2,
@@ -275,18 +359,18 @@
    ]
   },
   {
-   "path": "ev/ar-camera",
-   "title": "AR mode: camera feed",
-   "views": 2,
-   "visitors": 2,
+   "path": "ev/add-open",
+   "title": "Add a loo opened",
+   "views": 1,
+   "visitors": 1,
    "days": [
     {
      "day": "2026-11-26",
-     "views": 1
+     "views": 0
     },
     {
      "day": "2026-11-27",
-     "views": 1
+     "views": 0
     },
     {
      "day": "2026-11-28",
@@ -294,7 +378,7 @@
     },
     {
      "day": "2026-11-29",
-     "views": 0
+     "views": 1
     },
     {
      "day": "2026-11-30",
@@ -303,14 +387,14 @@
    ]
   },
   {
-   "path": "ev/list-open",
-   "title": "Loo list opened",
+   "path": "ev/not-there",
+   "title": "Not there tapped",
    "views": 1,
    "visitors": 1,
    "days": [
     {
      "day": "2026-11-26",
-     "views": 1
+     "views": 0
     },
     {
      "day": "2026-11-27",
@@ -322,35 +406,7 @@
     },
     {
      "day": "2026-11-29",
-     "views": 0
-    },
-    {
-     "day": "2026-11-30",
-     "views": 0
-    }
-   ]
-  },
-  {
-   "path": "ev/start",
-   "title": "Start tapped",
-   "views": 1,
-   "visitors": 1,
-   "days": [
-    {
-     "day": "2026-11-26",
      "views": 1
-    },
-    {
-     "day": "2026-11-27",
-     "views": 0
-    },
-    {
-     "day": "2026-11-28",
-     "views": 0
-    },
-    {
-     "day": "2026-11-29",
-     "views": 0
     },
     {
      "day": "2026-11-30",
@@ -361,14 +417,14 @@
  ],
  "toprefs": [
   {
+   "name": "(unknown)",
+   "id": null,
+   "count": 22
+  },
+  {
    "name": "l.instagram.com",
    "id": "l.instagram.com",
    "count": 12
-  },
-  {
-   "name": "(unknown)",
-   "id": null,
-   "count": 6
   },
   {
    "name": "www.linkedin.com",
@@ -380,43 +436,58 @@
   {
    "name": "United Kingdom",
    "id": "GB",
-   "count": 17
+   "count": 31
   },
   {
    "name": "Austria",
    "id": "AT",
    "count": 5
+  },
+  {
+   "name": "France",
+   "id": "FR",
+   "count": 1
+  },
+  {
+   "name": "Netherlands",
+   "id": "NL",
+   "count": 1
   }
  ],
  "systems": [
   {
    "name": "iOS",
    "id": "iOS",
-   "count": 18
+   "count": 32
   },
   {
    "name": "Windows",
    "id": "Windows",
    "count": 4
+  },
+  {
+   "name": "Linux",
+   "id": "Linux",
+   "count": 2
   }
  ],
  "browsers": [
   {
    "name": "Safari",
    "id": "Safari",
-   "count": 18
+   "count": 32
   },
   {
    "name": "Chrome",
    "id": "Chrome",
-   "count": 4
+   "count": 6
   }
  ],
  "sizes": [
   {
    "name": "phone",
    "id": "phone",
-   "count": 18
+   "count": 32
   },
   {
    "name": "tablet",
@@ -426,7 +497,7 @@
   {
    "name": "desktop",
    "id": "desktop",
-   "count": 0
+   "count": 2
   },
   {
    "name": "desktophd",
@@ -441,15 +512,15 @@
  ],
  "campaigns": [],
  "funnel": {
-  "views": 22,
-  "start": 4,
-  "first_target": 4,
+  "views": 38,
+  "start": 6,
+  "first_target": 6,
   "arrived": 2,
   "ar_webxr": 0,
-  "ar_camera": 2,
-  "list_open": 1,
+  "ar_camera": 4,
+  "list_open": 3,
   "map_open": 0,
-  "not_there": 0,
+  "not_there": 1,
   "data_unreachable": 0
  }
 }
