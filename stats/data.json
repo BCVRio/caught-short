@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-26T20:53:36+00:00",
+ "generated": "2026-12-27T00:48:12+00:00",
  "launch": "2026-11-26",
  "range": {
   "start": "2026-11-26",
-  "end": "2026-12-26"
+  "end": "2026-12-27"
  },
  "total": {
-  "views": 54,
+  "views": 56,
   "events": 35,
   "days": [
    {
@@ -911,6 +911,36 @@
    },
    {
     "day": "2026-12-26",
+    "views": 2,
+    "hourly": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "day": "2026-12-27",
     "views": 0,
     "hourly": [
      0,
@@ -945,8 +975,8 @@
   {
    "path": "/",
    "title": "Caught Short \u2013 Festive Edition",
-   "views": 19,
-   "visitors": 19,
+   "views": 21,
+   "visitors": 21,
    "days": [
     {
      "day": "2026-11-26",
@@ -1070,10 +1100,14 @@
     },
     {
      "day": "2026-12-26",
-     "views": 0
+     "views": 2
     },
     {
      "day": "2026-12-27",
+     "views": 0
+    },
+    {
+     "day": "2026-12-28",
      "views": 0
     }
    ]
@@ -1213,6 +1247,10 @@
     {
      "day": "2026-12-27",
      "views": 0
+    },
+    {
+     "day": "2026-12-28",
+     "views": 0
     }
    ]
   },
@@ -1348,6 +1386,10 @@
     },
     {
      "day": "2026-12-27",
+     "views": 0
+    },
+    {
+     "day": "2026-12-28",
      "views": 0
     }
    ]
@@ -1485,6 +1527,10 @@
     {
      "day": "2026-12-27",
      "views": 0
+    },
+    {
+     "day": "2026-12-28",
+     "views": 0
     }
    ]
   },
@@ -1620,6 +1666,10 @@
     },
     {
      "day": "2026-12-27",
+     "views": 0
+    },
+    {
+     "day": "2026-12-28",
      "views": 0
     }
    ]
@@ -1757,6 +1807,10 @@
     {
      "day": "2026-12-27",
      "views": 0
+    },
+    {
+     "day": "2026-12-28",
+     "views": 0
     }
    ]
   },
@@ -1892,6 +1946,10 @@
     },
     {
      "day": "2026-12-27",
+     "views": 0
+    },
+    {
+     "day": "2026-12-28",
      "views": 0
     }
    ]
@@ -2029,6 +2087,10 @@
     {
      "day": "2026-12-27",
      "views": 0
+    },
+    {
+     "day": "2026-12-28",
+     "views": 0
     }
    ]
   },
@@ -2164,6 +2226,10 @@
     },
     {
      "day": "2026-12-27",
+     "views": 0
+    },
+    {
+     "day": "2026-12-28",
      "views": 0
     }
    ]
@@ -2301,6 +2367,10 @@
     {
      "day": "2026-12-27",
      "views": 0
+    },
+    {
+     "day": "2026-12-28",
+     "views": 0
     }
    ]
   }
@@ -2309,7 +2379,7 @@
   {
    "name": "(unknown)",
    "id": null,
-   "count": 37
+   "count": 39
   },
   {
    "name": "l.instagram.com",
@@ -2334,14 +2404,19 @@
    "count": 41
   },
   {
+   "name": "United States",
+   "id": "US",
+   "count": 6
+  },
+  {
    "name": "Austria",
    "id": "AT",
    "count": 5
   },
   {
-   "name": "United States",
-   "id": "US",
-   "count": 5
+   "name": "Netherlands",
+   "id": "NL",
+   "count": 2
   },
   {
    "name": "France",
@@ -2351,11 +2426,6 @@
   {
    "name": "Japan",
    "id": "JP",
-   "count": 1
-  },
-  {
-   "name": "Netherlands",
-   "id": "NL",
    "count": 1
   }
  ],
@@ -2373,7 +2443,7 @@
   {
    "name": "Linux",
    "id": "Linux",
-   "count": 2
+   "count": 4
   },
   {
    "name": "macOS",
@@ -2390,7 +2460,7 @@
   {
    "name": "Chrome",
    "id": "Chrome",
-   "count": 14
+   "count": 16
   }
  ],
  "sizes": [
@@ -2407,7 +2477,7 @@
   {
    "name": "desktop",
    "id": "desktop",
-   "count": 5
+   "count": 7
   },
   {
    "name": "desktophd",
@@ -2422,7 +2492,7 @@
  ],
  "campaigns": [],
  "funnel": {
-  "views": 54,
+  "views": 56,
   "start": 7,
   "first_target": 7,
   "arrived": 2,
