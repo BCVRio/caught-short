@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:            # overnight rebuilds, so a dated switch in editions.json happens by morning
+    - cron: "7 0,1,2,4,6 * * *"
   workflow_run:
     workflows: ["Pull analytics"]
     types: [completed]
@@ -18,10 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 build.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest

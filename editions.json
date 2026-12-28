@@ -1,0 +1,6 @@
+{
+  "schedule": [
+    { "from": "2026-11-26", "edition": "festive" },
+    { "from": "2027-01-04", "edition": "standard" }
+  ]
+}

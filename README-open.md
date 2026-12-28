@@ -1,6 +1,6 @@
-# Caught Short – Festive Edition · Open build (no Zappar)
+# Caught Short · AR notes (no Zappar)
 
-Same app as the Festive Edition, with the Zappar SDK removed. Two AR paths, chosen automatically at Start:
+The app uses no Zappar SDK. Two AR paths, chosen automatically at Start:
 
 1. **WebXR floor tracking** (Android Chrome and other browsers with `immersive-ar`): true 6DoF anchoring via the browser's own ARCore session, `local-floor` reference space (y = 0 is the real floor), HUD shown through `dom-overlay`. The rig locks to a spot ~2 m ahead and re-seats when you walk past it or more than 3.8 m away. Splash shows "WebXR floor tracking ready ✓" when this is available.
 2. **Camera mode** (iPhone Safari and anything without WebXR AR): the rear camera feed as a background, with the A-Frame view driven by the phone's orientation (tilt from the gyro, yaw from the true-north compass). The rig glides ~2 m ahead on an assumed flat floor and the arrow points along the real bearing. No floor lock, but stable and works everywhere. Splash shows "Camera AR mode".
