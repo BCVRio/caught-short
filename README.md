@@ -23,4 +23,4 @@ To switch by hand straight away, add an entry with today's date.
 ## Local check
     python3 build.py _site --live festive
 
-Technical notes on the AR modes are in `README-open.md`. `archive/festive-2026-zappar/` is the old Zappar build (v25), kept for reference and not published. The 2026 Festive Edition as it ran is tagged `festive-2026`.
+Technical notes on the AR modes are in `README-open.md`. `archive/festive-2026-zappar/` is the old Zappar build (v25), kept for reference and not published. The 2026 Festive Edition exactly as it ran is commit `75286d1`.
