@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-30T06:25:48+00:00",
+ "generated": "2026-12-30T15:09:10+00:00",
  "launch": "2026-11-26",
  "range": {
   "start": "2026-11-26",
   "end": "2026-12-30"
  },
  "total": {
-  "views": 63,
+  "views": 64,
   "events": 40,
   "days": [
    {
@@ -1031,7 +1031,7 @@
    },
    {
     "day": "2026-12-30",
-    "views": 0,
+    "views": 1,
     "hourly": [
      0,
      0,
@@ -1043,7 +1043,7 @@
      0,
      0,
      0,
-     0,
+     1,
      0,
      0,
      0,
@@ -1065,8 +1065,8 @@
   {
    "path": "/",
    "title": "Caught Short \u2013 Festive Edition",
-   "views": 21,
-   "visitors": 21,
+   "views": 22,
+   "visitors": 22,
    "days": [
     {
      "day": "2026-11-26",
@@ -1206,7 +1206,7 @@
     },
     {
      "day": "2026-12-30",
-     "views": 0
+     "views": 1
     },
     {
      "day": "2026-12-31",
@@ -3045,7 +3045,7 @@
   {
    "name": "(unknown)",
    "id": null,
-   "count": 46
+   "count": 47
   },
   {
    "name": "l.instagram.com",
@@ -3080,14 +3080,14 @@
    "count": 5
   },
   {
-   "name": "Netherlands",
-   "id": "NL",
+   "name": "France",
+   "id": "FR",
    "count": 2
   },
   {
-   "name": "France",
-   "id": "FR",
-   "count": 1
+   "name": "Netherlands",
+   "id": "NL",
+   "count": 2
   },
   {
    "name": "Japan",
@@ -3109,7 +3109,7 @@
   {
    "name": "Linux",
    "id": "Linux",
-   "count": 4
+   "count": 5
   },
   {
    "name": "macOS",
@@ -3126,7 +3126,7 @@
   {
    "name": "Chrome",
    "id": "Chrome",
-   "count": 17
+   "count": 18
   }
  ],
  "sizes": [
@@ -3143,7 +3143,7 @@
   {
    "name": "desktop",
    "id": "desktop",
-   "count": 8
+   "count": 9
   },
   {
    "name": "desktophd",
@@ -3158,7 +3158,7 @@
  ],
  "campaigns": [],
  "funnel": {
-  "views": 63,
+  "views": 64,
   "start": 8,
   "first_target": 8,
   "arrived": 2,
